@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoteShare - Notes Sharing System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+    <div class="container nav-container">
+        <div class="logo">
+            <i class="fa-solid fa-book-open"></i>
+            <span>NoteShare</span>
+        </div>
+
+        <nav>
+            <ul class="nav-links">
+                <li><a id="nav-home" class="active" onclick="showPage('home')">Home</a></li>
+                <li><a id="nav-upload" onclick="showPage('upload')">Upload Notes</a></li>
+                <li><a id="nav-view" onclick="showPage('view')">View Notes</a></li>
+                <li><a id="nav-admin" onclick="showPage('admin')">Admin</a></li>
+                <li><a id="nav-about" onclick="showPage('about')">About</a></li>
+            </ul>
+        </nav>
+
+        <div class="mobile-btn" onclick="toggleMobile()">
+            ☰
+        </div>
+    </div>
+</header>
+
+<!-- ================= MOBILE MENU ================= -->
+
+<div class="mobile-menu" id="mobileMenu">
+    <ul>
+        <li><a id="mnav-home" onclick="showPage('home')">Home</a></li>
+        <li><a id="mnav-upload" onclick="showPage('upload')">Upload Notes</a></li>
+        <li><a id="mnav-view" onclick="showPage('view')">View Notes</a></li>
+        <li><a id="mnav-admin" onclick="showPage('admin')">Admin</a></li>
+        <li><a id="mnav-about" onclick="showPage('about')">About</a></li>
+    </ul>
+</div>
+
+<!-- ================= HOME PAGE ================= -->
+
+<div class="page active" id="page-home">
+
+    <section class="hero">
+        <div class="container">
+            <h1>Share Notes.<br>Learn Together.</h1>
+
+            <p>
+                Upload your study notes and help fellow students.
+                Download quality notes anytime, anywhere.
+            </p>
+
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="showPage('upload')">
+                    Upload Notes
+                </button>
+
+                <button class="btn btn-secondary" onclick="showPage('view')">
+                    Browse Notes
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Why Choose NoteShare?</h2>
+
+            <div class="features-grid">
+
+                <div class="feature-card">
+                    <div class="feature-icon">📤</div>
+                    <h3>Easy Upload</h3>
+                    <p>Upload PDF notes securely.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📥</div>
+                    <h3>Quick Download</h3>
+                    <p>Download study materials instantly.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Search Notes</h3>
+                    <p>Find notes by subject.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Admin Panel</h3>
+                    <p>Manage uploaded notes easily.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-bottom">
+                <p>© 2025 NoteShare. Academic Project.</p>
+                <p>Made with ❤️ for Students</p>
+            </div>
+        </div>
+    </footer>
+
+</div>
+<!-- ================= UPLOAD PAGE ================= -->
+
+<div class="page" id="page-upload">
+
+    <div class="page-header">
+        <div class="container">
+            <div class="breadcrumb">Home <span>/</span> Upload Notes</div>
+            <h1>📤 Upload Notes</h1>
+            <p>Share your study materials with students around the world.</p>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+
+            <div class="upload-card">
+
+                <h2>Upload a PDF Note</h2>
+                <p class="upload-subtitle">
+                    Fill in the details below and upload your PDF file.
+                </p>
+
+                <div class="form-group">
+                    <label>Note Title</label>
+                    <input
+                        type="text"
+                        id="noteTitle"
+                        class="form-control"
+                        placeholder="Enter note title">
+                </div>
+
+                <div class="form-group">
+                    <label>Subject</label>
+                    <select id="noteSubject" class="form-control">
+                        <option value="">Select Subject</option>
+                        <option>Computer Science</option>
+                        <option>Mathematics</option>
+                        <option>Physics</option>
+                        <option>Chemistry</option>
+                        <option>Biology</option>
+                        <option>Electronics</option>
+                        <option>Mechanical Engineering</option>
+                        <option>Economics</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea
+                        id="noteDesc"
+                        class="form-control"
+                        rows="5"
+                        placeholder="Write a short description..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input
+                        type="text"
+                        id="noteName"
+                        class="form-control"
+                        placeholder="Enter your name">
+                </div>
+
+                <div class="form-group">
+                    <label>Choose PDF</label>
+
+                    <div class="drop-zone" id="dropZone">
+                        <input
+                            type="file"
+                            id="pdfFile"
+                            accept=".pdf"
+                            onchange="fileSelected(this)"
+                            hidden>
+
+                        <label for="pdfFile" class="drop-label">
+                            <div class="drop-icon">📄</div>
+                            <h3>Click or Drag PDF Here</h3>
+                            <p>Only PDF files are allowed.</p>
+                        </label>
+                    </div>
+
+                    <div
+                        id="fileChosen"
+                        style="display:none;margin-top:15px;font-weight:600;color:green;">
+                    </div>
+                </div>
+
+                <div class="upload-buttons">
+
+                    <button
+                        class="btn btn-primary"
+                        onclick="submitNote()">
+
+                        Upload Note
+
+                    </button>
+
+                    <button
+                        class="btn btn-secondary"
+                        onclick="clearForm()">
+
+                        Reset
+
+                    </button>
+
+                </div>
+            </div>
+        </div>
+    </section>
+    <div
+        id="successToast"
+        class="success-toast"
+        style="display:none;">
+        ✅ Note uploaded successfully!
+    </div>
+</div>
+<!-- ================= VIEW NOTES PAGE ================= -->
+
+<div class="page" id="page-view">
+
+    <div class="page-header">
+        <div class="container">
+            <div class="breadcrumb">Home <span>/</span> View Notes</div>
+            <h1>📚 Browse Notes</h1>
+            <p>Search and download study notes uploaded by students.</p>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+
+            <div class="filter-bar">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    class="form-control"
+                    placeholder="🔍 Search notes..."
+                    onkeyup="filterNotes()">
+
+                <select
+                    id="subjectFilter"
+                    class="form-control"
+                    onchange="filterNotes()">
+
+                    <option value="">All Subjects</option>
+                    <option>Computer Science</option>
+                    <option>Mathematics</option>
+                    <option>Physics</option>
+                    <option>Chemistry</option>
+                    <option>Biology</option>
+                    <option>Electronics</option>
+                    <option>Mechanical Engineering</option>
+                    <option>Economics</option>
+
+                </select>
+
+                <select
+                    class="form-control"
+                    onchange="sortNotes(this.value)">
+
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="az">A - Z</option>
+
+                </select>
+
+            </div>
+
+            <div class="notes-header">
+
+                <h2>
+                    Available Notes
+                    (<span id="notesCount">0</span>)
+                </h2>
+
+            </div>
+
+            <div
+                class="notes-grid"
+                id="notesGrid">
+
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-bottom">
+                <p>© 2025 NoteShare. Academic Project — All rights reserved.</p>
+                <p>Made with ❤️ for students</p>
+            </div>
+        </div>
+    </footer>
+
+</div>
+<!-- ================= ADMIN PAGE ================= -->
+
+<div class="page" id="page-admin">
+
+    <div class="page-header">
+        <div class="container">
+            <div class="breadcrumb">Home <span>/</span> Admin Panel</div>
+            <h1>🛠 Admin Dashboard</h1>
+            <p>Manage all uploaded notes, monitor activity, and maintain content quality.</p>
+        </div>
+    </div>
+
+    <div class="admin-layout">
+
+        <!-- Sidebar -->
+
+        <aside class="admin-sidebar">
+
+            <div class="sidebar-label">Main</div>
+
+            <div class="sidebar-item active">
+                <span class="s-icon">📊</span>
+                Dashboard
+            </div>
+
+            <div class="sidebar-item">
+                <span class="s-icon">📄</span>
+                All Notes
+            </div>
+
+            <div class="sidebar-label">Manage</div>
+
+            <div class="sidebar-item">
+                <span class="s-icon">⬆</span>
+                Upload Requests
+            </div>
+
+            <div class="sidebar-item">
+                <span class="s-icon">🗂</span>
+                Subjects
+            </div>
+
+            <div class="sidebar-label">System</div>
+
+            <div class="sidebar-item">
+                <span class="s-icon">⚙️</span>
+                Settings
+            </div>
+
+            <div class="sidebar-item">
+                <span class="s-icon">🔒</span>
+                Logout
+            </div>
+
+        </aside>
+
+        <!-- Main -->
+
+        <div class="admin-main">
+
+            <!-- Statistics -->
+
+            <div class="admin-stats">
+
+                <div class="admin-stat-card">
+                    <div class="asc-icon asc-blue">📄</div>
+                    <div class="asc-info">
+                        <h4>48</h4>
+                        <p>Total Notes</p>
+                    </div>
+                </div>
+
+                <div class="admin-stat-card">
+                    <div class="asc-icon asc-green">⬇️</div>
+                    <div class="asc-info">
+                        <h4>1,248</h4>
+                        <p>Total Downloads</p>
+                    </div>
+                </div>
+
+                <div class="admin-stat-card">
+                    <div class="asc-icon asc-yellow">📚</div>
+                    <div class="asc-info">
+                        <h4>12</h4>
+                        <p>Subjects</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Notes Table -->
+
+            <div class="admin-table-card">
+
+                <div class="table-header">
+
+                    <div>
+                        <h3>All Uploaded Notes</h3>
+                        <p style="margin-top:4px;color:var(--text-muted);font-size:.82rem;">
+                            Review and manage all student-uploaded notes.
+                        </p>
+                    </div>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        placeholder="🔍 Search..."
+                        style="width:220px;padding:10px 14px;">
+
+                </div>
+
+                <table id="adminTable">
+
+                    <thead>
+
+                        <tr>
+                            <th>#</th>
+                            <th>Title</th>
+                            <th>Subject</th>
+                            <th>Uploaded By</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="adminTableBody">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+
+        <div class="footer-inner">
+
+            <div class="footer-bottom">
+                <p>© 2025 NoteShare. Academic Project — All rights reserved.</p>
+                <p>Made with ❤️ for students</p>
+            </div>
+
+        </div>
+
+    </footer>
+
+</div>
+<!-- ================= ABOUT PAGE ================= -->
+
+<div class="page" id="page-about">
+
+    <div class="page-header">
+        <div class="container">
+            <div class="breadcrumb">Home <span>/</span> About</div>
+            <h1>About NoteShare</h1>
+            <p>Helping students learn together through easy note sharing.</p>
+        </div>
+    </div>
+
+    <section class="section">
+
+        <div class="container">
+
+            <div class="upload-card">
+
+                <h2>📚 Welcome to NoteShare</h2>
+
+                <p>
+                    <strong>NoteShare</strong> is a web-based Notes Sharing System
+                    developed as an academic project. It allows students to upload,
+                    browse, download and share study materials in PDF format through
+                    a simple and user-friendly interface.
+                </p>
+
+                <br>
+
+                <h3>🎯 Project Objectives</h3>
+
+                <ul style="padding-left:20px;line-height:2;">
+                    <li>Provide a centralized platform for sharing notes.</li>
+                    <li>Allow students to upload PDF study materials.</li>
+                    <li>Enable quick search and download of notes.</li>
+                    <li>Help students collaborate and learn together.</li>
+                    <li>Provide an admin panel to manage uploaded notes.</li>
+                </ul>
+
+                <br>
+
+                <h3>✨ Features</h3>
+
+                <ul style="padding-left:20px;line-height:2;">
+                    <li>📤 Upload PDF Notes</li>
+                    <li>📚 Browse Available Notes</li>
+                    <li>🔍 Search by Title or Subject</li>
+                    <li>⬇ Download PDF Files</li>
+                    <li>👁 View Notes Online</li>
+                    <li>🛠 Admin Dashboard</li>
+                    <li>📱 Responsive Design</li>
+                </ul>
+
+                <br>
+
+                <h3>💻 Technologies Used</h3>
+
+                <p>
+                    HTML5, CSS3, JavaScript, Node.js, Express.js,
+                    Multer, JSON Database, Font Awesome and Google Fonts.
+                </p>
+
+                <br>
+
+                <h3>👨‍💻 Developed By</h3>
+
+                <p>
+                    Academic Mini Project – <strong>NoteShare Notes Sharing System</strong><br>
+                    Developed for educational purposes.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+
+        <div class="footer-inner">
+
+            <div class="footer-bottom">
+
+                <p>© 2025 NoteShare. Academic Project.</p>
+
+                <p>Made with ❤️ for Students</p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
